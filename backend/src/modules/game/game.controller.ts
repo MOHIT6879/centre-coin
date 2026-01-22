@@ -10,7 +10,11 @@ router.post("/create", async (req, res) => {
     const game = await gameService.createGame(req.body)
     res.json(game)
   } catch (err: any) {
-    res.status(400).json({ error: err.message })
+    console.error("CREATE GAME ERROR:", err) // 🔥 ADD THIS
+    res.status(400).json({
+      error: err.message,
+      stack: err.stack // 🔥 TEMPORARY
+    })
   }
 })
 
