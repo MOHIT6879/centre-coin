@@ -7,8 +7,10 @@ const playerService = new PlayerService()
 // GET CURRENT PLAYER (ME)
 router.get("/me/:gameId", async (req, res) => {
   try {
-    const player = await playerService.getMyPlayer(
-      req.params.gameId
+    const token = req.headers["x-player-token"] as string
+    const player = await playerService.getPlayerByToken(
+      req.params.gameId,
+      token
     )
     res.json(player)
   } catch (err: any) {

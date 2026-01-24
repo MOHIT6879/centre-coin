@@ -4,7 +4,8 @@ import {
   integer,
   varchar,
   timestamp,
-  boolean
+  boolean,
+  text
 } from "drizzle-orm/pg-core"
 
 /* =========================
@@ -54,7 +55,9 @@ export const players = pgTable("players", {
   // Turn order position (0,1,2...)
   position: integer("position").notNull(),
 
-  createdAt: timestamp("created_at").defaultNow().notNull()
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  token: text("token").notNull().unique(),
+
 })
 /* =========================
    ROUNDS TABLE

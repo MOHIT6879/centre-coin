@@ -41,9 +41,11 @@ router.post("/start/:gameId", async (req, res) => {
 // DROP TURN
 router.post("/drop", async (req, res) => {
   try {
-    const { gameId, playerId } = req.body
+    const { gameId } = req.body
+    const token = req.headers["x-player-token"] as string 
 
-    const result = await gameService.drop(gameId, playerId)
+    const result = await gameService.drop(gameId, token)
+
     res.json(result)
   } catch (err: any) {
     res.status(400).json({ error: err.message })
@@ -66,13 +68,15 @@ router.get("/state/:gameId", async (req, res) => {
 // CHALLENGE TURN
 router.post("/challenge", async (req, res) => {
   try {
-    const { gameId, playerId, amount } = req.body
+    const { gameId, amount } = req.body
+    const token = req.headers["x-player-token"] as string
 
     const result = await gameService.challenge(
       gameId,
-      playerId,
+      token,
       amount
     )
+
 
     res.json(result)
   } catch (err: any) {

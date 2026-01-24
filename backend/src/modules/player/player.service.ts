@@ -1,6 +1,12 @@
 import { db } from "../../db"
 import { players } from "../../db/schema"
-import { eq } from "drizzle-orm"
+import { eq ,and } from "drizzle-orm"
+import crypto from "crypto"
+
+function generatePlayerToken() {
+  return crypto.randomBytes(16).toString("hex")
+}
+
 
 export class PlayerService {
   async getMyPlayer(gameId: string) {
@@ -23,4 +29,31 @@ export class PlayerService {
       position: player.position
     }
   }
+  async getPlayerByToken(gameId: string, token: string) {
+  if (!token) {
+    throw new Error("Player token missing")
+  }
+
+  const player = await db
+  .select()
+  .from(players)
+  .where(
+    and(
+      eq(players.gameId, gameId),
+      eq(players.token, token)
+    )
+  )
+  .then((res) => res[0])
+
+
+  if (!player) {
+    throw new Error("Invalid player token")
+  }
+
+  return player
 }
+
+  
+}
+export { generatePlayerToken }
+
